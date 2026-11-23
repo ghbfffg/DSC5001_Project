@@ -1,0 +1,13 @@
+# Raw and intermediate datasets (too large for GitHub)
+dataset/
+data_processed/
+
+# Local private analysis report (not synced to Git)
+analysis_report_local.md
+report_outline.md
+
+# Python & macOS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

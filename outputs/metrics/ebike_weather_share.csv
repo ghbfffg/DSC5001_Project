@@ -1,0 +1,10 @@
+dimension,bin,ebike_share_pct,total_rides
+temperature,< 0°C (Freezing),72.29070472988978,308189
+temperature,0–10°C (Cold),67.83973432391001,1074391
+temperature,10–20°C (Mild),62.91576352912843,1951530
+temperature,20–30°C (Warm),60.24891039497869,2793214
+temperature,> 30°C (Hot),62.47255903250427,381273
+wind_speed,< 8 km/h (Calm),62.62277424955782,2776030
+wind_speed,8–14 km/h (Light),62.762578766603525,2312687
+wind_speed,14–20 km/h (Moderate),64.00067383871914,985399
+wind_speed,> 20 km/h (Windy),64.43480842660554,434481
