@@ -1,13 +1,13 @@
 """
 Step 2: Basic Exploratory Data Analysis (EDA).
 
-This script inspects the cleaned hourly Capital Bikeshare dataset (Jan-Mar 2025),
+This script inspects the cleaned hourly Capital Bikeshare dataset (full year 2025),
 prints summary statistics, and generates foundational EDA figures:
-  1. Daily total ride count trend over Jan-Mar 2025.
+  1. Daily total ride count trend over 2025.
   2. Average hourly demand profile comparing weekdays vs. weekends.
 
 Input:
-    data_processed/hourly_rides_2025_q1.csv
+    data_processed/hourly_rides_2025_full.csv
 Output:
     outputs/figures/01_eda_daily_trend.png
     outputs/figures/02_eda_hourly_weekday_vs_weekend.png

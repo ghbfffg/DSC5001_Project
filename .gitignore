@@ -2,10 +2,6 @@
 dataset/
 data_processed/
 
-# Local private analysis report (not synced to Git)
-analysis_report_local.md
-report_outline.md
-
 # Python & macOS artifacts
 __pycache__/
 *.pyc

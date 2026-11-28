@@ -253,7 +253,7 @@ def main() -> None:
     summary_path = config.METRICS_DIR / "summary_comparison.csv"
     summary.to_csv(summary_path, index=False)
 
-    print("=== Minimal Closed-Loop Evaluation Summary (Jan-Mar 2025) ===")
+    print("=== Evaluation Summary (Q4 2025 test set) ===")
     display_cols = [
         "horizon",
         "model",

@@ -4,19 +4,19 @@ Step 3: Feature Engineering (Calendar + Historical Lags + Weather).
 This script constructs horizon-specific supervised datasets for direct multi-horizon
 forecasting (h = 1, 3, 6, 24 hours ahead). For each target timestamp t:
   - Calendar features are derived from timestamp t (known in advance), including
-    hour, day of week, month, weekend flag, US/DC public holiday flag, and an
-    hour-by-weekend interaction indicator.
+    hour, day of week, weekend flag, a smooth day-of-year cycle (sine/cosine),
+    US/DC public holiday flag, and an hour-by-weekend interaction indicator.
   - Historical usage features strictly use observations available at or before
     forecast origin (t - h) to prevent data leakage.
-  - Weather features (when data_processed/weather_hourly_2025_q1.csv exists) are
+  - Weather features (when data_processed/weather_hourly_2025_full.csv exists) are
     merged by target timestamp t (serving as an oracle weather-forecast proxy),
     along with binary precipitation/snowfall indicators.
 All horizons are aligned to the exact same evaluation period (starting after the
 168-hour seasonal lag warm-up) for fair cross-horizon comparison.
 
 Input:
-    data_processed/hourly_rides_2025_q1.csv
-    data_processed/weather_hourly_2025_q1.csv (optional, merged if present)
+    data_processed/hourly_rides_2025_full.csv
+    data_processed/weather_hourly_2025_full.csv (optional, merged if present)
 Output:
     data_processed/features_by_horizon/features_h1.csv
     data_processed/features_by_horizon/features_h3.csv
@@ -73,7 +73,7 @@ def build_horizon_dataset(
     plus optional target-hour weather features.
     """
     if horizon > 24:
-        raise ValueError("This minimal loop assumes horizon <= 24 hours.")
+        raise ValueError("Only horizons up to 24 hours are supported.")
 
     out = add_calendar_features(df[["timestamp", "ride_count"]])
     y = out["ride_count"]

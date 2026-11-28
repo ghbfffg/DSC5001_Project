@@ -110,7 +110,7 @@ def plot_hourly_raw_vs_log1p(preds: pd.DataFrame) -> None:
                 label=label,
             )
     axes[0].axvspan(0, 5, color="#f2f2f2", alpha=0.8, zorder=0)
-    axes[0].text(2.5, axes[0].get_ylim()[1] * 0.90, "0-5 AM\n(Fixed!)", ha="center", fontsize=9, color="#444444")
+    axes[0].text(2.5, axes[0].get_ylim()[1] * 0.90, "0-5 AM", ha="center", fontsize=9, color="#444444")
     axes[0].set_title("Effect of log(1 + y) Without Lags (Calendar + Weather)", fontsize=11.5)
     axes[0].set_xlabel("Hour of Day (0-23)")
     axes[0].set_ylabel("Mean Absolute Error (rides / hour)")
@@ -214,7 +214,7 @@ def main() -> None:
     out_csv = config.METRICS_DIR / "summary_raw_vs_log1p.csv"
     summary.to_csv(out_csv, index=False)
 
-    print("=== Raw-Scale vs. Log1p-Scale Ridge Comparison (Jan-Mar 2025) ===")
+    print("=== Raw-Scale vs. Log1p-Scale Ridge Comparison (Q4 2025 test set) ===")
     display_cols = [
         "horizon",
         "model",

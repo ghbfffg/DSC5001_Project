@@ -1,6 +1,6 @@
 """
-Shared configuration for the Capital Bikeshare demand forecasting minimal closed loop
-(Jan-Mar 2025). Defines directory paths, data filtering rules, forecasting horizons,
+Shared configuration for the Capital Bikeshare demand forecasting project
+(full year 2025). Defines directory paths, data filtering rules, forecasting horizons,
 and chronological train/test split boundaries.
 """
 

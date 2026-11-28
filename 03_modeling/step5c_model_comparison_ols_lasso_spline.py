@@ -229,9 +229,9 @@ def compute_temperature_partial_effect(train_cv_df: pd.DataFrame) -> pd.DataFram
     """
     Fit Linear Ridge vs. Spline-Ridge on Calendar + Weather (excluding lags so
     lag inertia does not mask the temperature response) and evaluate predicted
-    demand across the Q1 temperature range for a fixed reference context:
-    Wednesday 17:00 (evening commute), March, non-holiday, dry weather, median
-    humidity and wind speed.
+    demand across the observed temperature range for a fixed reference context:
+    Wednesday 17:00 (evening commute), median day of year, non-holiday, dry
+    weather, median humidity and wind speed.
     """
     feature_cols = CALENDAR_CAT_COLS + BINARY_NUM_COLS + CONTINUOUS_WEATHER_COLS
     X_train = train_cv_df[feature_cols]

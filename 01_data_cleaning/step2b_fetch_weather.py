@@ -2,7 +2,7 @@
 Step 2b: Fetch Hourly Historical Weather Data for Washington, D.C. (Open-Meteo API).
 
 This script downloads hourly historical weather observations for Washington, D.C.
-covering the target Q1 2025 window (Jan 1 - Mar 31, 2025) from the free Open-Meteo
+covering the 2025 study window (Jan 1 - Dec 31, 2025) from the free Open-Meteo
 Archive API (ERA5 reanalysis). It aligns the weather series onto the exact
 continuous hourly timestamp index used by the bike-sharing dataset and saves it
 for downstream feature engineering.
@@ -10,7 +10,7 @@ for downstream feature engineering.
 Input:
     Open-Meteo Historical Weather API (https://archive-api.open-meteo.com/v1/archive)
 Output:
-    data_processed/weather_hourly_2025_q1.csv
+    data_processed/weather_hourly_2025_full.csv
 """
 
 import json
@@ -90,7 +90,7 @@ def main() -> None:
     weather_df.to_csv(config.WEATHER_DATA_PATH, index=False)
 
     print(f"Saved hourly weather dataset ({len(weather_df):,} rows) to: {config.WEATHER_DATA_PATH}")
-    print("\n=== Weather Summary (Jan-Mar 2025) ===")
+    print("\n=== Weather Summary (2025) ===")
     print(weather_df[HOURLY_VARIABLES].describe().round(2))
 
 

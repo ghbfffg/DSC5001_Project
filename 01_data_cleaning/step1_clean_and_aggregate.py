@@ -1,17 +1,17 @@
 """
 Step 1: Raw Trip Data Cleaning and Hourly Aggregation.
 
-This script loads the monthly Capital Bikeshare trip CSV files (Jan-Mar 2025),
+This script loads the monthly Capital Bikeshare trip CSV files (2025),
 removes invalid or anomalous trip records (missing timestamps, duplicate ride IDs,
-and implausible trip durations), filters trips to the target Q1 2025 window, and
+and implausible trip durations), filters trips to the 2025 study window defined in config.py, and
 aggregates individual trips into a continuous hourly time series with zero-filled
 gaps. It also preserves subgroup counts (member vs. casual, classic vs. electric)
 for future extensions.
 
 Input:
-    dataset/20250[1-3]-capitalbikeshare-tripdata.csv
+    dataset/2025??-capitalbikeshare-tripdata.csv
 Output:
-    data_processed/hourly_rides_2025_q1.csv
+    data_processed/hourly_rides_2025_full.csv
 """
 
 import sys
@@ -48,7 +48,7 @@ def load_raw_trips(raw_dir: Path) -> pd.DataFrame:
 
 
 def clean_trips(df: pd.DataFrame) -> pd.DataFrame:
-    """Clean raw trip records and filter to the target Q1 2025 time window."""
+    """Clean raw trip records and filter to the 2025 study window."""
     n_start = len(df)
 
     # 1. Remove duplicate ride IDs

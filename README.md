@@ -73,7 +73,7 @@ Hourly weather for Washington, D.C. (2 m temperature, apparent temperature, humi
 - holidays
 
 ```bash
-pip install numpy pandas matplotlib "scikit-learn>=1.4" holidays
+pip install -r requirements.txt
 ```
 
 ## How to run
@@ -110,5 +110,4 @@ python 04_evaluation/step6d_error_detective_and_buffer.py
 
 ## Notes
 
-- Early scripts were first written for a January-March subset, so some docstrings and printed messages still mention that period. The code itself uses the full-year settings in `config.py`.
 - Results are for one city and one year. Weather is treated as known at forecast time (see above).
